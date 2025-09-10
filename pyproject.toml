@@ -1,0 +1,9 @@
+[project]
+name = "generate-report-with-question"
+version = "0.0.2"
+description = "generate-report-with-question"
+authors = [{ name = "Ashish Rao", email = "ashish.rao@uipath.com" }]
+dependencies = [
+    "uipath-langchain>=0.0.106",
+]
+requires-python = ">=3.10"

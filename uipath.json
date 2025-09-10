@@ -1,0 +1,46 @@
+{
+    "entryPoints": [
+        {
+            "filePath": "agent",
+            "uniqueId": "916bdace-cce3-4907-b1fe-07985615a220",
+            "type": "agent",
+            "input": {
+                "type": "object",
+                "properties": {
+                    "topic": {
+                        "title": "Topic",
+                        "type": "string"
+                    },
+                    "type_of_qustion": {
+                        "title": "Type Of Qustion",
+                        "type": "string"
+                    },
+                    "number_of_questions": {
+                        "title": "Number Of Questions",
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "topic",
+                    "type_of_qustion",
+                    "number_of_questions"
+                ]
+            },
+            "output": {
+                "type": "object",
+                "properties": {
+                    "report": {
+                        "default": null,
+                        "title": "Report",
+                        "type": "string"
+                    }
+                },
+                "required": []
+            }
+        }
+    ],
+    "bindings": {
+        "version": "2.0",
+        "resources": []
+    }
+}
