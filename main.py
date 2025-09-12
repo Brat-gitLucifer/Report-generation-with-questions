@@ -2,7 +2,10 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from uipath_langchain.chat.models import UiPathChat
 from langgraph.graph import START, StateGraph, END
 from pydantic import BaseModel
+from uipath import UiPath
 import os
+
+sdk = UiPath()
 
 class GraphState(BaseModel):
     topic: str
@@ -11,6 +14,18 @@ class GraphState(BaseModel):
 
 class GraphOutput(BaseModel):
     report: str
+
+def Upload_to_bucket(content: str):
+    with open("report-generation.txt","w") as f:
+        f.write(content)
+        f.close()
+    
+    sdk.buckets.upload(
+        name = "Content_Storage",
+        blob_file_path = "report-generation.txt",
+        source_path = "report-generation.txt",
+        folder_path = "Shared"
+    )
 
 async def generate_report(state: GraphState) -> GraphOutput:
     llm_model = UiPathChat(
@@ -29,6 +44,7 @@ async def generate_report(state: GraphState) -> GraphOutput:
     """
     message = system_prompt.format(user_topic=state.topic, num_questions=state.number_of_questions, question_type=state.type_of_qustion)
     output = await llm_model.ainvoke(message)
+    Upload_to_bucket(output.content)
     return GraphOutput(report=output.content)
 
 builder = StateGraph(GraphState, output=GraphOutput)
